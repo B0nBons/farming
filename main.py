@@ -2,6 +2,7 @@
 # one file(?) dedicated to animated ascii, one focused on managing crops
 # main goal for now is to make the crop farming work, coins, etc
 import time
+from colorama import init, Fore, Style
 
 def init_farm(width=20, length=10):
     # keyargs w preassigned vals in case user give bad input for size? honestly its just for backup
@@ -22,14 +23,38 @@ def init_farm(width=20, length=10):
     for i in range(length):
         row = []
         for x in range(width):
-            row.append("|  |") # one |, then two spaces '  ' and then one | 
+            row.append("X") # one |, then two spaces with whatever fruit or plant is in it'  ' and then one | 
+            # ok i realised this convention makes NO sense, so instead were gonna use same logic that was used for mazegen
         farm.append(row)
     return farm
+    # CONVENTIONS FOR THE FRUIT/PLANTS LIST OF LISTS
+    # X = no crop/plant
+    # --------------------- im lowkey just trying to figure out general crops everyone likes
+    # O = orchid (probably a moth orchid?)
+    # R = rose (duh), probably can be in lots of colours, but well see how i figure out showing the ascii
+    # D = daisy
+    # T = tulip
+
 
 def show_farm(farm):
-    print(*farm, sep="\n")
+    for row in farm:
+        for crop in row:
+            if crop == "X":
+                print("|   |", end="")
+            elif crop == "O":
+                print("| O |", end="")
+            elif crop == "R":
+                print("| R |", end="")
+            elif crop == "T":
+                print("| T |", end="")
+
+        print("\n")
+
     # SHOW FARM IS GOING TO BE THE BARE ASCII NOTE NOTE NOTE
     # as in this is gonna show the raw farm list, and from there the user can select what crops to check on/water, AND THEN choose a different func (show_ascii prolly) that will pretty print UP TO A 3x3 situation
+
+
+
 
 farm = init_farm()
 show_farm(farm)
