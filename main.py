@@ -42,12 +42,17 @@ def init_farm(width=20, length=10):
                     for row in range(width):
                         farm[col][row] = random.choice(crops)
                 print("(Your farm will start filled with plants)")
+                break
 
             elif conf == "n":
                 print("(Your farm will start empty)")
+                break
+                
+        except ValueError:
+            print("Please follow the instructions!")
 
     return farm
-    
+
     # CONVENTIONS FOR THE FRUIT/PLANTS LIST OF LISTS
     # X = no crop/plant
     # --------------------- im lowkey just trying to figure out general crops everyone likes
