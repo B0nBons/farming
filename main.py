@@ -2,6 +2,7 @@
 # one file(?) dedicated to animated ascii, one focused on managing crops
 # main goal for now is to make the crop farming work, coins, etc
 import time
+import random
 from colorama import init, Fore, Style
 
 def init_farm(width=20, length=10):
@@ -26,7 +27,27 @@ def init_farm(width=20, length=10):
             row.append("X") # one |, then two spaces with whatever fruit or plant is in it'  ' and then one | 
             # ok i realised this convention makes NO sense, so instead were gonna use same logic that was used for mazegen
         farm.append(row)
+    
+    # adding in option to start with randomized plants
+    while True:
+        try:
+            conf = input("...Does your farm already have plants seeded, or would you be starting anew? (y/n) ").strip().lower()
+            if conf not in ["y", "n"]:
+                raise ValueError
+            
+            if conf == "y":
+                crops = ["O", "R", "D", "T"] # yeah idk what other crops to add, so were only doing these flowers
+                # idrk if we should ask how many rand crops should be added, so for now well assume that all will be seeded
+                for col in range(length):
+                    for row in range(width):
+                        farm[col][row] = random.choice(crops)
+                print("(Your farm will start filled with plants)")
+
+            elif conf == "n":
+                print("(Your farm will start empty)")
+
     return farm
+    
     # CONVENTIONS FOR THE FRUIT/PLANTS LIST OF LISTS
     # X = no crop/plant
     # --------------------- im lowkey just trying to figure out general crops everyone likes
