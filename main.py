@@ -73,8 +73,36 @@ def show_farm(farm):
                 print("| R |", end="")
             elif crop == "T":
                 print("| T |", end="")
+            # literally forgot about daisys, bug solved
+            elif crop == "D":
+                print("| D |", end="")
 
         print("\n")
+
+def place_crop(farm, all, row=None,col=None):
+    # all is if that user wants to just select EVERY crop
+    if all == True:
+        while True:
+            try:
+                conf = input("Are you sure you would like to select a specific plant for each plot? This may take a few minutes. (y/n) ").strip().lower()
+                if conf not in ["y","n"]:
+                    raise ValueError
+                else:
+                    if conf == "y":
+                        print("Thank you for confirming! The planting process will now initialize.")
+                        break
+                    elif conf == "n":
+                        print("Thank you for confirming! Please clarify in the next step if you would like to select a specific plot you'd like to plant something in!")
+                        break
+            except ValueError as e:
+                print("Please type y (yes) or n (no)")
+
+        if conf == "y":                  
+            for row in farm:
+                for crop in row:
+                    if crop == "X":
+                        pass 
+    # pass fn bc thats gonna be a big logic chain
 
     # SHOW FARM IS GOING TO BE THE BARE ASCII NOTE NOTE NOTE
     # as in this is gonna show the raw farm list, and from there the user can select what crops to check on/water, AND THEN choose a different func (show_ascii prolly) that will pretty print UP TO A 3x3 situation
