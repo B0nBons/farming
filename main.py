@@ -81,6 +81,8 @@ def show_farm(farm):
 
 def place_crop(farm, all, row=None,col=None):
     # all is if that user wants to just select EVERY crop
+    conf = "n"
+    # just in case bc all wont always be evaluated
     if all == True:
         while True:
             try:
@@ -92,7 +94,7 @@ def place_crop(farm, all, row=None,col=None):
                         print("Thank you for confirming! The planting process will now initialize.")
                         break
                     elif conf == "n":
-                        print("Thank you for confirming! Please clarify in the next step if you would like to select a specific plot you'd like to plant something in!")
+                        print("Thank you for confirming! The UI will now initialize.") # for simplicity reasons, not going to prompt again if they wanna only do one plot, just gonna have to NOTE NOTE NOTE that they need to be prompted w True/False for all and passed as an arg
                         break
                         # NOTE perhaps find a better way to do this, feel like its too many confirmations and such
             except ValueError as e:
@@ -100,7 +102,7 @@ def place_crop(farm, all, row=None,col=None):
 
         if conf == "y":                  
             for row in range(len(farm)):
-                for col in range(len(row)):
+                for col in range(len(farm[row])):
                     if farm[row][col] == "X":
                         while True:
                             try:
@@ -108,7 +110,7 @@ def place_crop(farm, all, row=None,col=None):
                                 print("Currently, you possess an abundance of Orchid (O), Rose (R), Daisy (D), and Tulip (T) seeds. You may also choose to omit planting anything on this plot (X).")
                                 plant = input(f"What would you like to plant at row {row + 1}, column {col + 1}? This plot is currently empty. Please selecet from the provided plants above.").upper().strip()
                                 if plant not in ["O", "R", "T", "D"]:
-                                    if plant == "X"
+                                    if plant == "X":
                                         print("No plant will be planted in this spot.")
                                         break
                                     else:
@@ -133,10 +135,59 @@ def place_crop(farm, all, row=None,col=None):
                                 print("Ending setup.")
                                 break
 
-        elif conf =="n":
+        elif conf == "n":
             while True:
-                try:
-                    
+                try: 
+                    if row == None or col == None:
+                        print("Please state which row and column you would like to plant something in.")
+                        row = int(input("Row: "))
+                        col = int(input("Column: "))
+                    if row < 0 or row >= len(farm) or col < 0 or col >= len(farm[0]):
+                        print("That plot location... Doesn't exist. Please select a plot within the bounds of your farm.")
+                        continue # less niche but still nice cont reference :)
+                    if farm[row][col] != "X":
+                        print("There is already a plant there! You can remove it though...")
+                        rep_conf = input("Would you like to remove the plant, and replace it with a new one? (y/n) ").strip().lower()
+                        if rep_conf == "n":
+                            print("The plant will be left alone.")
+                            break
+                        elif rep_conf != "y":
+                            print("Please type Y (yes) or N (no)")
+                            continue
+                    while True:
+                        print("You possess an abundance of Orchid (O), Rose (R), Daisy (D), and Tulip (T) seeds. You may also remove a flowe from its plot (X).")
+                        plant = input(f"What plant would you like to seed at row {row + 1}, column {col + 1}? ").upper().strip() # i hate upper strip, feels so weird
+
+                        if plant not in ["O", "R", "D", "T"]:
+                            if plant == "X":
+                                print("Nothing will be planted here.")
+                                break
+                            else:
+                                print("Please select one of the provided choices!")
+                        
+                        elif plant == "O":
+                            print(f"An orchid has been planted in row {row + 1}, and column {col + 1}")
+                            farm[row][col] = "O"
+                            break
+                        elif plant == "R":
+                            print(f"A rose has been planted in row {row + 1}, and column {col + 1}")
+                            farm[row][col] = "R"
+                            break
+                        elif plant == "D":
+                            print(f"A daisy has been planted in row {row + 1}, and column {col + 1}")
+                            farm[row][col] = "D"
+                            break
+                        elif plant == "T":
+                            print(f"A tulip has been planted in row {row + 1}, and column {col + 1}")
+                            farm[row][col] = "T"
+                            break
+                    break
+                except ValueError: # only err i can think of, considering theres one int statement
+                    print("Please enter a valid number.")
+                    row = None
+                    col = None
+
+
                         # i feel like i complicated this way more than it had to be
                         # maybe find a way to not do that NOTE
                         # ok so i just realised i dont have to be spamming try/except, but its too late                        
@@ -144,6 +195,10 @@ def place_crop(farm, all, row=None,col=None):
     # SHOW FARM IS GOING TO BE THE BARE ASCII NOTE NOTE NOTE
     # as in this is gonna show the raw farm list, and from there the user can select what crops to check on/water, AND THEN choose a different func (show_ascii prolly) that will pretty print UP TO A 3x3 situation
 
+
+
+def main():
+    farm = init_farm()
 
 
 
