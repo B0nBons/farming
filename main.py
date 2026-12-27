@@ -94,15 +94,52 @@ def place_crop(farm, all, row=None,col=None):
                     elif conf == "n":
                         print("Thank you for confirming! Please clarify in the next step if you would like to select a specific plot you'd like to plant something in!")
                         break
+                        # NOTE perhaps find a better way to do this, feel like its too many confirmations and such
             except ValueError as e:
                 print("Please type y (yes) or n (no)")
 
         if conf == "y":                  
-            for row in farm:
-                for crop in row:
-                    if crop == "X":
-                        pass 
-    # pass fn bc thats gonna be a big logic chain
+            for row in range(len(farm)):
+                for col in range(len(row)):
+                    if farm[row][col] == "X":
+                        while True:
+                            try:
+                                # idk if crops are gonna have any prices whatsoever, so for keeping game relaxing, no money
+                                print("Currently, you possess an abundance of Orchid (O), Rose (R), Daisy (D), and Tulip (T) seeds. You may also choose to omit planting anything on this plot (X).")
+                                plant = input(f"What would you like to plant at row {row + 1}, column {col + 1}? This plot is currently empty. Please selecet from the provided plants above.").upper().strip()
+                                if plant not in ["O", "R", "T", "D"]:
+                                    if plant == "X"
+                                        print("No plant will be planted in this spot.")
+                                        break
+                                    else:
+                                        print("Please select one of the provided choices!")
+                                elif plant == "O":
+                                    print(f"An orchid has been planted in row {row + 1}, and column {col + 1}")
+                                    farm[row][col] = "O"
+                                    break
+                                elif plant == "R":
+                                    print(f"A rose has been planted in row {row + 1}, and column {col + 1}")
+                                    farm[row][col] = "R"
+                                    break
+                                elif plant == "T":
+                                    print(f"A tulip has been planted in row {row + 1}, and column {col + 1}")
+                                    farm[row][col] = "T"
+                                    break
+                                elif plant == "D":
+                                    print(f"A daisy has been planted in row {row + 1}, and column {col + 1}")
+                                    farm[row][col] = "D"
+                                    break
+                            except KeyboardInterrupt:
+                                print("Ending setup.")
+                                break
+
+        elif conf =="n":
+            while True:
+                try:
+                    
+                        # i feel like i complicated this way more than it had to be
+                        # maybe find a way to not do that NOTE
+                        # ok so i just realised i dont have to be spamming try/except, but its too late                        
 
     # SHOW FARM IS GOING TO BE THE BARE ASCII NOTE NOTE NOTE
     # as in this is gonna show the raw farm list, and from there the user can select what crops to check on/water, AND THEN choose a different func (show_ascii prolly) that will pretty print UP TO A 3x3 situation
