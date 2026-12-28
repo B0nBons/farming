@@ -140,10 +140,12 @@ def place_crop(farm, all, row=None,col=None):
                 try: 
                     if row == None or col == None:
                         print("Please state which row and column you would like to plant something in.")
-                        row = int(input("Row: "))
-                        col = int(input("Column: "))
+                        row = int(input("Row: ")) - 1
+                        col = int(input("Column: ")) - 1
                     if row < 0 or row >= len(farm) or col < 0 or col >= len(farm[0]):
                         print("That plot location... Doesn't exist. Please select a plot within the bounds of your farm.")
+                        col = None
+                        row = None
                         continue # less niche but still nice cont reference :)
                     if farm[row][col] != "X":
                         print("There is already a plant there! You can remove it though...")
@@ -155,12 +157,13 @@ def place_crop(farm, all, row=None,col=None):
                             print("Please type Y (yes) or N (no)")
                             continue
                     while True:
-                        print("You possess an abundance of Orchid (O), Rose (R), Daisy (D), and Tulip (T) seeds. You may also remove a flowe from its plot (X).")
+                        print("You possess an abundance of Orchid (O), Rose (R), Daisy (D), and Tulip (T) seeds. You may also remove a flower from its plot (X).")
                         plant = input(f"What plant would you like to seed at row {row + 1}, column {col + 1}? ").upper().strip() # i hate upper strip, feels so weird
 
                         if plant not in ["O", "R", "D", "T"]:
                             if plant == "X":
-                                print("Nothing will be planted here.")
+                                print("The plant shall be removed.")
+                                farm[row][col] = "X"
                                 break
                             else:
                                 print("Please select one of the provided choices!")
@@ -195,7 +198,24 @@ def place_crop(farm, all, row=None,col=None):
     # SHOW FARM IS GOING TO BE THE BARE ASCII NOTE NOTE NOTE
     # as in this is gonna show the raw farm list, and from there the user can select what crops to check on/water, AND THEN choose a different func (show_ascii prolly) that will pretty print UP TO A 3x3 situation
 
-
+def show_ascii(farm, row, start): # its just gonna be 1x3, since idk how to properly layer each ascii correctly
+    # this might be worse than the crop part of this, top 10 worst ideas ive had
+    petals = { # were gonna make it so that if observing is 8x10 (for ex), and leave 1 row of air on top as buffer room, then use rand for stem height so it differs per plant
+        "R" : [r" __ (@) __ ",
+               r" \_\ | /_/ ",
+               r"   < | >   "], # is it the best rose? totally no. is it the best i could do? yea
+        "T" : [r"   /^^^\   ",
+               r"  |     |  ",
+               r"   \   /   "],
+        "D" : [r"   _(~)_   ",
+               r"  (_ o _)  ",
+               r"    (~)    "], # yeah this one is at least less ugly than the tulip
+        "O" : [r"  _.-^-._  ",
+               r" (  (v)  ) ",
+               r"  '-/ \-'  "] # this is so ugly pls dont kill me
+    } # it is a 3 (row) by 11 (col) flower for each, stems are also gonna have to be modular so thats gonna be awesome
+    # had to add raw formatting bc otherwise it errors
+    # had to edit them bc formatting was off and kinda ugly
 
 def main():
     farm = init_farm()
@@ -204,3 +224,4 @@ def main():
 
 farm = init_farm()
 show_farm(farm)
+show_ascii(farm, 1, 1)
