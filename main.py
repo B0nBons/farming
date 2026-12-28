@@ -38,9 +38,9 @@ def init_farm(width=20, length=10):
             if conf == "y":
                 crops = ["O", "R", "D", "T"] # yeah idk what other crops to add, so were only doing these flowers
                 # idrk if we should ask how many rand crops should be added, so for now well assume that all will be seeded
-                for col in range(length):
-                    for row in range(width):
-                        farm[col][row] = random.choice(crops)
+                for row in range(length):
+                    for col in range(width):
+                        farm[row][col] = random.choice(crops)
                 print("(Your farm will start filled with plants)")
                 break
 
@@ -200,6 +200,12 @@ def place_crop(farm, all, row=None,col=None):
 
 def show_ascii(farm, row, start): # its just gonna be 1x3, since idk how to properly layer each ascii correctly
     # this might be worse than the crop part of this, top 10 worst ideas ive had
+    global last_growth
+    global grown
+    if time.time() - last_growth >= 600:
+        grown += 1
+        last_growth = time.time()
+
     petals = { # were gonna make it so that if observing is 8x10 (for ex), and leave 1 row of air on top as buffer room, then use rand for stem height so it differs per plant
         "R" : [r" __ (@) __ ",
                r" \_\ | /_/ ",
@@ -216,12 +222,67 @@ def show_ascii(farm, row, start): # its just gonna be 1x3, since idk how to prop
     } # it is a 3 (row) by 11 (col) flower for each, stems are also gonna have to be modular so thats gonna be awesome
     # had to add raw formatting bc otherwise it errors
     # had to edit them bc formatting was off and kinda ugly
+    row -= 1
+    start -= 1
+    if row < 0 or row >= len(farm):
+        print("That is out of bounds!")
+        return False
+    if start < 0 or start >= len(farm[row]):
+        print("That is out of bounds!")
+        return False
+    plants = []
+    for col in range(start, start + 3):
+        if col < len(farm[row]):
+            plants.append(farm[row][col])
+        else:
+            plants.append("X")
+
+    for i in range(3):
+        for crop in plants:
+            if crop == "X":
+                print(" " * 11, end="   ") # 3 spaces, 11 total on plant
+            else:
+                print(petals[crop][i],end="   ")
+        print("\n")
+
+    for i in range(grown):
+        for crop in plants:
+            if crop == "X":
+                print(" " * 11, end="   ")
+            else:
+                print("     |     ", end="   ") # probably good???
+        print("\n")
+
+    for crop in plants:
+        print(f"|- - - {crop} - -|", end="   ")
+    print("\n")
+
+    
 
 def main():
+    global last_growth
+    global grown
+    last_growth = time.time()
+    grown = 0
     farm = init_farm()
+    while True:
+        print("Type 1 to view farm\nType 2 to observe plants\nType 3 to plant or remove crops\n Type 4 to quit ")
+        choice = input("What would you like to do? ")
+        if choice == "1":
+            show_farm(farm)
+        elif choice == "2":
+            while True:
+                try:
+                    row = int(input("Row: "))
+                    col = int(input("Col: "))
+                    show_ascii(farm, row, col)
+                    break
+                except ValueError:
+                    print("You need to type a number, like 1, 2, 3, or 4!")
+        elif choice == "3":
+            place_crop(farm, False)
+        elif choice == "4":
+            print("Bye!!!")
+            break # genearrtional lock in
 
-
-
-farm = init_farm()
-show_farm(farm)
-show_ascii(farm, 1, 1)
+main()
